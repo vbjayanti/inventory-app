@@ -8,7 +8,7 @@
     "build": "prisma generate && next build",
     "start": "next start --hostname 127.0.0.1",
     "lint": "eslint .",
-    "test:db:setup": "cross-env DATABASE_URL=file:./prisma/test.db prisma db push",
+    "test:db:setup": "prisma generate && cross-env DATABASE_URL=file:./prisma/test.db prisma db push",
     "test": "npm run test:db:setup && cross-env DATABASE_URL=file:./prisma/test.db LOCAL_OWNER_ID=test-owner vitest run",
     "test:integration": "npm run test:db:setup && cross-env DATABASE_URL=file:./prisma/test.db LOCAL_OWNER_ID=test-owner vitest run tests/integration",
     "test:e2e": "npm run test:db:setup && cross-env DATABASE_URL=file:./prisma/test.db LOCAL_OWNER_ID=playwright-owner playwright test",
