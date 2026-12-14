@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Owner {
+  id              String      @id @default(cuid())
+  identity_subject String      @unique
+  created_at      DateTime    @default(now())
+  appliances      Appliance[]
+}
+
+model Appliance {
+  id            String   @id @default(cuid())
+  owner_id      String
+  owner         Owner    @relation(fields: [owner_id], references: [id], onDelete: Restrict)
+  name          String
+  category      String
+  location      String
+  brand         String?
+  model         String?
+  serial_number String?
+  purchase_date DateTime?
+  warranty_end_date DateTime?
+  notes         String?
+  status        String   @default("current")
+  created_at    DateTime @default(now())
+  updated_at    DateTime @updatedAt
+
+  @@index([owner_id, status])
+}

@@ -1,0 +1,170 @@
+:root {
+  color-scheme: light;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #17212b;
+  background: #f4f6f8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+a {
+  color: #145da0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.app-header {
+  padding: 1rem max(1rem, calc((100vw - 1100px) / 2));
+  background: #fff;
+  border-bottom: 1px solid #dce2e8;
+}
+
+.app-header a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.local-disclaimer {
+  display: inline;
+  margin: 0 0 0 1rem;
+  color: #7b3f00;
+  font-size: 0.85rem;
+}
+
+main {
+  width: min(1100px, calc(100% - 2rem));
+  margin: 2rem auto;
+}
+
+.page-heading,
+.toolbar,
+.appliance-card,
+.form-card,
+.detail-card {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.page-heading {
+  margin-bottom: 1.25rem;
+}
+
+.toolbar,
+.form-card,
+.detail-card,
+.appliance-card {
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid #dce2e8;
+  border-radius: 0.6rem;
+}
+
+.toolbar,
+.form-card {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  margin-bottom: 1rem;
+}
+
+.appliance-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.appliance-card {
+  align-items: flex-start;
+}
+
+.appliance-card h2,
+.detail-card h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.1rem;
+}
+
+.muted {
+  color: #566575;
+}
+
+.status {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: #e8eef4;
+  font-size: 0.85rem;
+}
+
+.form-grid {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.field input,
+.field textarea,
+.field select,
+.toolbar input,
+.toolbar select {
+  min-height: 2.5rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #aeb9c4;
+  border-radius: 0.35rem;
+}
+
+.field textarea {
+  min-height: 6rem;
+}
+
+.button,
+button {
+  min-height: 2.5rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid #145da0;
+  border-radius: 0.35rem;
+  color: #fff;
+  background: #145da0;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.button.secondary,
+button.secondary {
+  color: #145da0;
+  background: #fff;
+}
+
+.error {
+  padding: 0.75rem;
+  color: #8e1b10;
+  background: #fff1ef;
+  border: 1px solid #efb4ae;
+  border-radius: 0.35rem;
+}
+
+@media (max-width: 600px) {
+  .page-heading,
+  .appliance-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

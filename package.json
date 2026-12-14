@@ -1,0 +1,49 @@
+{
+  "name": "personal-appliance-inventory",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "prisma generate && next build",
+    "start": "next start --hostname 127.0.0.1",
+    "lint": "eslint .",
+    "test:db:setup": "cross-env DATABASE_URL=file:./prisma/test.db prisma db push",
+    "test": "npm run test:db:setup && cross-env DATABASE_URL=file:./prisma/test.db LOCAL_OWNER_ID=test-owner vitest run",
+    "test:integration": "npm run test:db:setup && cross-env DATABASE_URL=file:./prisma/test.db LOCAL_OWNER_ID=test-owner vitest run tests/integration",
+    "test:e2e": "npm run test:db:setup && cross-env DATABASE_URL=file:./prisma/test.db LOCAL_OWNER_ID=playwright-owner playwright test",
+    "db:migrate": "prisma migrate dev",
+    "db:generate": "prisma generate"
+  },
+  "dependencies": {
+    "@prisma/adapter-better-sqlite3": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "better-sqlite3": "^12.11.1",
+    "dotenv": "^18.0.10",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "cross-env": "^10.1.0",
+    "eslint": "^9.39.1",
+    "eslint-config-next": "^16.5.1",
+    "prisma": "^7.10.1",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "effect": "^3.22.1"
+  },
+  "allowScripts": {
+    "prisma@7.10.1": true,
+    "@prisma/engines@7.10.1": true,
+    "better-sqlite3@12.11.1": true
+  }
+}
